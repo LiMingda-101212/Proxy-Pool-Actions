@@ -16004,3 +16004,6 @@ http,38.19.42.178:999,97,False,False,False,unknown
 http,186.96.97.203:999,97,False,False,False,unknown
 http,182.78.36.218:83,97,False,False,False,unknown
 socks5,37.49.224.243:1080,97,False,False,False,unknown
+http,38.52.182.49:999,98,False,True,False,unknown
+http,200.59.186.158:999,98,False,True,False,unknown
+http,103.162.16.40:8080,98,False,True,False,unknown
