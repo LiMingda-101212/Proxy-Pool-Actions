@@ -15897,3 +15897,13 @@ socks5,37.49.224.243:1080,96,False,False,False,unknown
 http,38.52.182.49:999,97,False,False,False,unknown
 http,200.59.186.158:999,97,False,False,False,unknown
 http,103.162.16.40:8080,97,False,False,False,unknown
+http,177.128.115.198:999,98,False,True,False,177.128.115.195
+http,45.174.168.28:999,98,False,True,False,45.174.171.131
+http,89.237.33.113:37647,98,False,True,False,unknown
+http,36.95.245.7:8090,98,False,True,False,unknown
+http,103.169.188.126:8080,98,False,True,False,unknown
+http,31.135.214.17:8026,98,False,True,False,unknown
+http,165.16.58.124:8080,98,False,True,False,unknown
+http,43.252.237.165:3125,98,True,False,False,unknown
+http,14.225.240.23:8562,98,False,True,False,unknown
+socks5,118.69.134.153:20000,98,True,False,False,unknown
