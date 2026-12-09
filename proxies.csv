@@ -15518,3 +15518,7 @@ http,36.64.181.83:8080,97,False,False,False,unknown
 http,103.193.144.13:8080,97,False,False,False,103.193.144.13
 http,89.43.133.229:8080,97,False,False,False,unknown
 socks5,103.25.208.172:2021,99,False,True,False,unknown
+http,38.156.23.51:999,98,False,True,False,unknown
+http,125.27.192.162:8081,98,False,True,False,unknown
+http,45.160.74.35:999,98,False,True,False,unknown
+socks5,185.87.199.40:1080,98,True,True,False,unknown
