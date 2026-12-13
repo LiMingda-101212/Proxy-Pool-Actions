@@ -801,6 +801,32 @@ def validate_existing_proxies():
     print(f"已移除 {len(all_proxies) - final_count} 个无效代理")
 
 
+# raw.github通用爬取
+def crawler(url:str,all_proxies:list):
+    """raw.github通用爬取"""
+    print(f'[start] 开始爬取:{url}')
+    error_count = 0
+
+    try:
+        response = requests.get(url, headers=HEADERS)
+        result = response.text.split("\n")
+        proxy_list = []
+        for proxy in result:
+            if len(result) == 0:
+                print('[failed] 没有代理可以爬取')
+            else:
+                proxy_list.append(proxy.strip())
+        if isinstance(proxy_list, list):
+            all_proxies.extend(proxy_list)
+        else:
+            error_count += 1
+        print(f'[end] 1/1  错误数:{error_count}')
+    except Exception as e:
+        print(f'[error] 爬取失败: {str(e)}')
+
+    return all_proxies
+
+
 # 爬取网页代理
 def crawl_proxies(scraper_choice):
     all_proxies = []  # 存储所有爬取的代理
@@ -867,74 +893,18 @@ def crawl_proxies(scraper_choice):
     # https://github.com/databay-labs/free-proxy-list/raw/refs/heads/master/https.txt -> https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/https.txt
     elif scraper_choice == '2':
         by_type = 'http'  # 默认用http
-        print(
-            '[start] 开始爬取:https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/http.txt')
-        error_count = 0
         url = 'https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/http.txt'
-
-        try:
-            response = requests.get(url, headers=HEADERS)
-            result = response.text.split("\n")
-            proxy_list = []
-            for proxy in result:
-                if len(result) == 0:
-                    print('[failed] 没有代理可以爬取')
-                else:
-                    proxy_list.append(proxy.strip())
-            if isinstance(proxy_list, list):
-                all_proxies.extend(proxy_list)
-            else:
-                error_count += 1
-            print(f'[end] 1/1  错误数:{error_count}')
-        except Exception as e:
-            print(f'[error] 爬取失败: {str(e)}')
+        all_proxies = crawler(url, all_proxies)
 
     elif scraper_choice == '3':
         by_type = 'socks5'  # 默认用socks5
-        print(
-            '[start] 开始爬取:https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/socks5.txt')
-        error_count = 0
         url = 'https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/socks5.txt'
-        try:
-            response = requests.get(url, headers=HEADERS)
-            result = response.text.split("\n")
-            proxy_list = []
-            for proxy in result:
-                if len(result) == 0:
-                    print('[failed] 没有代理可以爬取')
-                else:
-                    proxy_list.append(proxy.strip())
-            if isinstance(proxy_list, list):
-                all_proxies.extend(proxy_list)
-            else:
-                error_count += 1
-            print(f'[end] 1/1  错误数:{error_count}')
-        except Exception as e:
-            print(f'[error] 爬取失败: {str(e)}')
+        all_proxies = crawler(url, all_proxies)
 
     elif scraper_choice == '4':
         by_type = 'http'  # 默认用http
-        print(
-            '[start] 开始爬取:https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/https.txt')
-        error_count = 0
         url = 'https://raw.githubusercontent.com/databay-labs/free-proxy-list/refs/heads/master/https.txt'
-
-        try:
-            response = requests.get(url, headers=HEADERS)
-            result = response.text.split("\n")
-            proxy_list = []
-            for proxy in result:
-                if len(result) == 0:
-                    print('[failed] 没有代理可以爬取')
-                else:
-                    proxy_list.append(proxy.strip())
-            if isinstance(proxy_list, list):
-                all_proxies.extend(proxy_list)
-            else:
-                error_count += 1
-            print(f'[end] 1/1  错误数:{error_count}')
-        except Exception as e:
-            print(f'[error] 爬取失败: {str(e)}')
+        all_proxies = crawler(url, all_proxies)
 
     # https://github.com/zloi-user/hideip.me/raw/refs/heads/master/http.txt -> https://raw.githubusercontent.com/zloi-user/hideip.me/refs/heads/master/http.txt
     # https://github.com/zloi-user/hideip.me/raw/refs/heads/master/https.txt -> https://raw.githubusercontent.com/zloi-user/hideip.me/refs/heads/master/https.txt
@@ -1033,29 +1003,46 @@ def crawl_proxies(scraper_choice):
             print(f'[error] 爬取失败: {str(e)}')
 
     # https://raw.githubusercontent.com/r00tee/Proxy-List/main/Socks5.txt
-
     elif scraper_choice == '9':
         by_type = 'socks5'
-        print('[start] 开始爬取:https://raw.githubusercontent.com/r00tee/Proxy-List/main/Socks5.txt')
-        error_count = 0
         url = 'https://raw.githubusercontent.com/r00tee/Proxy-List/main/Socks5.txt'
+        all_proxies = crawler(url, all_proxies)
 
-        try:
-            response = requests.get(url, headers=HEADERS)
-            result = response.text.split("\n")
-            proxy_list = []
-            for proxy in result:
-                if len(result) == 0:
-                    print('[failed] 没有代理可以爬取')
-                else:
-                    proxy_list.append(proxy.strip())
-            if isinstance(proxy_list, list):
-                all_proxies.extend(proxy_list)
-            else:
-                error_count += 1
-            print(f'[end] 1/1  错误数:{error_count}')
-        except Exception as e:
-            print(f'[error] 爬取失败: {str(e)}')
+    # https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/http/global/http_checked.txt
+    # https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/socks4/global/socks4_checked.txt
+    # https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/socks5/global/socks5_checked.txt
+    elif scraper_choice == '10':
+        by_type = 'http'
+        url = 'https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/http/global/http_checked.txt'
+        all_proxies = crawler(url, all_proxies)
+
+    elif scraper_choice == '11':
+        by_type = 'socks4'
+        url = 'https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/socks4/global/socks4_checked.txt'
+        all_proxies = crawler(url, all_proxies)
+
+    elif scraper_choice == '12':
+        by_type = 'socks5'
+        url = 'https://raw.githubusercontent.com/elliottophellia/proxylist/refs/heads/master/results/socks5/global/socks5_checked.txt'
+        all_proxies = crawler(url, all_proxies)
+
+    # https://raw.githubusercontent.com/Cheagjihvg/simple-proxylist/refs/heads/main/http.txt
+    # https://raw.githubusercontent.com/Cheagjihvg/simple-proxylist/refs/heads/main/socks4.txt
+    # https://raw.githubusercontent.com/Cheagjihvg/simple-proxylist/refs/heads/main/socks5.txt
+    elif scraper_choice == '13':
+        by_type = 'http'
+        url = 'https://raw.githubusercontent.com/Cheagjihvg/simple-proxylist/refs/heads/main/http.txt'
+        all_proxies = crawler(url, all_proxies)
+
+    elif scraper_choice == '14':
+        by_type = 'socks4'
+        url = 'https://raw.githubusercontent.com/Cheagjihvg/simple-proxylist/refs/heads/main/socks4.txt'
+        all_proxies = crawler(url, all_proxies)
+
+    elif scraper_choice == '15':
+        by_type = 'socks5'
+        url = 'https://raw.githubusercontent.com/Cheagjihvg/simple-proxylist/refs/heads/main/socks5.txt'
+        all_proxies = crawler(url, all_proxies)
 
     return filter_proxies(all_proxies), by_type
 
@@ -1135,7 +1122,8 @@ if __name__ == '__main__':
 
     elif parameter[0] == "crawl_and_verify_new_proxies":
         print("[info] === 开始爬取并验证新代理 ===")
-        for i in range(2, 9 + 1):
+        for i in range(1, 12 + 1):
+            ### 13,14,15质量拉拉的
             # 爬取新代理
             new_proxies, by_type = crawl_proxies(scraper_choice=str(i))
 
